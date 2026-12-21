@@ -14,7 +14,9 @@ const BIZ = {
 };
 
 // תמונות הפתיחה
-const HERO = ["pool-dusk-house", "pool-day-cabanas", "pool-dusk-cabanas"];
+const HERO = ["pool-dusk-house", "pool-day", "pool-dusk-lounge", "pool-night-pergola"];
+// hero backgrounds: the villa from outside, upscaled 4x from the vila.co.il originals; portrait screens get a tall centre crop
+const heroPhoto = (k) => `img/hero/${k}${matchMedia("(max-aspect-ratio: 1/1)").matches ? "-tall" : ""}.jpg`;
 
 // קרוסלת הוילה – הכיתובים לפי מה שרואים בתמונה
 const SUITE = [
@@ -70,12 +72,12 @@ $("#gmaps").href = `https://www.google.com/maps/search/?api=1&query=${BIZ.lat},$
   const ps = [...svg.querySelectorAll("mask path")], L = ps.map((p) => p.getTotalLength() + 2);
   ps.forEach((p, i) => { p.style.strokeDasharray = `${L[i]} ${L[i]}`; p.style.strokeDashoffset = L[i]; p.style.visibility = "hidden"; });
   ink.setAttribute("mask", "url(#hwMask)"); ready();
-  const speed = L.reduce((a, b) => a + b, 0) / 1.9; // font units per second: all strokes in 1.9s
-  const seg = []; let t = 0.4, prev = null;
+  const speed = L.reduce((a, b) => a + b, 0) / 1.1; // font units per second: all strokes in 1.1s
+  const seg = []; let t = 0.3, prev = null;
   ps.forEach((p, i) => {
     const a = p.getPointAtLength(0);
-    if (prev) { const dt = Math.min(0.12, Math.max(0.035, Math.hypot(a.x - prev.x, a.y - prev.y) / (speed * 3))); seg.push({ from: prev, to: a, t0: t, t1: t + dt }); t += dt; }
-    const dt = Math.max(0.08, L[i] / speed); seg.push({ i, t0: t, t1: t + dt }); t += dt;
+    if (prev) { const dt = Math.min(0.08, Math.max(0.025, Math.hypot(a.x - prev.x, a.y - prev.y) / (speed * 3))); seg.push({ from: prev, to: a, t0: t, t1: t + dt }); t += dt; }
+    const dt = Math.max(0.05, L[i] / speed); seg.push({ i, t0: t, t1: t + dt }); t += dt;
     prev = p.getPointAtLength(L[i] - 2);
   });
   const end = t, ease = (x) => 0.7 * x + 0.3 * (0.5 - 0.5 * Math.cos(Math.PI * x));
@@ -115,7 +117,7 @@ const hero = $(".hero");
 HERO.forEach((k, i) => {
   const d = document.createElement("div");
   d.className = "slide" + (i === 0 ? " on" : "");
-  d.style.backgroundImage = `url(${photo(k)})`;
+  d.style.backgroundImage = `url(${heroPhoto(k)})`;
   hero.prepend(d);
 });
 const slides = $$(".hero .slide").reverse();

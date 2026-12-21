@@ -664,11 +664,11 @@ body.cookie-open .book-float{opacity:0;pointer-events:none}
 .hw-wait .hero h1 .ink{visibility:hidden}
 @media (prefers-reduced-motion:no-preference){
   .intro .hero h1{animation:none}
-  .intro .hero .rule i{animation-delay:2.8s}
-  .intro .hero .rule b{animation-delay:2.7s}
-  .intro .hero .place{animation-delay:3s}
-  .intro .hero .tag{animation-delay:3.2s}
-  .intro .head{animation-delay:2.2s}
-  .intro .hero .scroll{animation-delay:3.7s}
-  .intro .a11y-btn,.intro .wa{animation-delay:3.5s}
+  .intro .hero .rule i{animation-delay:1.9s}
+  .intro .hero .rule b{animation-delay:1.8s}
+  .intro .hero .place{animation-delay:2.1s}
+  .intro .hero .tag{animation-delay:2.3s}
+  .intro .head{animation-delay:1.4s}
+  .intro .hero .scroll{animation-delay:2.8s}
+  .intro .a11y-btn,.intro .wa{animation-delay:2.6s}
 }
