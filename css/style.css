@@ -672,3 +672,6 @@ body.cookie-open .book-float{opacity:0;pointer-events:none}
   .intro .hero .scroll{animation-delay:2.8s}
   .intro .a11y-btn,.intro .wa{animation-delay:2.6s}
 }
+/* a dismissed cookie notice must not keep catching taps (display:flex beats the hidden attribute) */
+.cookie[hidden]{display:none}
+.cookie:not(.in){pointer-events:none}
